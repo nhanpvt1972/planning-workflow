@@ -39,7 +39,7 @@ Bộ skill cho [Claude Code](https://claude.com/claude-code) áp dụng quy trì
 Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/<user>/planning-workflow.git
+git clone https://github.com/nhanpvt1972/planning-workflow.git
 cd planning-workflow
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -AddClaudeMd
 ```
@@ -47,7 +47,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -AddClaudeMd
 macOS / Linux:
 
 ```bash
-git clone https://github.com/<user>/planning-workflow.git
+git clone https://github.com/nhanpvt1972/planning-workflow.git
 cd planning-workflow
 ./install.sh --add-claude-md
 ```
@@ -66,7 +66,7 @@ Mở phiên Claude Code mới sau khi cài.
 Trong Claude Code:
 
 ```
-/plugin marketplace add <user>/planning-workflow
+/plugin marketplace add nhanpvt1972/planning-workflow
 /plugin install plan-checklist-workflow@planning-workflow
 ```
 
@@ -110,5 +110,11 @@ Xoá `~/.claude/skills/plan-checklist-workflow` và `~/.claude/skills/archify`; 
 
 ## Giấy phép
 
-- `skills/archify/`: Apache-2.0, theo bản gốc (xem `skills/archify/LICENSE`, `NOTICE`).
-- Phần còn lại: chưa gắn giấy phép. Thêm file `LICENSE` (ví dụ MIT) trước khi để repo public nếu muốn cho phép người khác dùng lại.
+- Skill `plan-checklist-workflow`, script cài đặt và tài liệu của repo: MIT (xem `LICENSE`).
+- `skills/archify/`: Apache-2.0, theo bản gốc (xem `skills/archify/LICENSE`, `NOTICE`, `LICENSE-MIT`, `THIRD_PARTY_NOTICES.md`).
+
+### Về archify
+
+`skills/archify/` là bản sao **không sửa đổi** của archify 3.2.0 ([tt-a1i/archify](https://github.com/tt-a1i/archify)), phân phối lại theo Apache-2.0. Repo này không liên kết và không được tác giả archify bảo trợ. Giấy phép MIT của repo không áp dụng cho thư mục này.
+
+Các icon thương hiệu đi kèm archify giữ giấy phép riêng của từng icon (một số chỉ cho phép dùng phi thương mại), xem `skills/archify/THIRD_PARTY_NOTICES.md`.
