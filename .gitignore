@@ -1,0 +1,8 @@
+# File nháp / receipt archify khi thử skill trong repo
+.archify/
+Docs/*.json
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

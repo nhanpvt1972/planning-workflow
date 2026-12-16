@@ -1,0 +1,11 @@
+{
+  "name": "planning-workflow",
+  "owner": { "name": "planning-workflow" },
+  "plugins": [
+    {
+      "name": "plan-checklist-workflow",
+      "source": "./",
+      "description": "Quy trình Plan → Checklist tiến độ, kèm skill archify dựng file HTML."
+    }
+  ]
+}

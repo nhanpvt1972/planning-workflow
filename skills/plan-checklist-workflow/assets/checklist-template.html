@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; margin: 32px auto; max-width: 1200px; color: #1f2933; padding: 0 16px; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  .sub { color: #52606d; font-size: 13px; margin-bottom: 20px; }
+  .summary { display: flex; gap: 24px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; }
+  .bar { flex: 1; min-width: 280px; height: 18px; background: #e4e7eb; border-radius: 9px; overflow: hidden; }
+  .bar > div { height: 100%; background: #2f9e44; }
+  .stat { font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #cbd2d9; padding: 6px 8px; vertical-align: top; text-align: left; }
+  th { background: #f0f4f8; }
+  td.id { font-weight: 600; white-space: nowrap; }
+  .st { white-space: nowrap; font-weight: 600; }
+  tr[data-status="done"] .st { color: #2f9e44; }
+  tr[data-status="doing"] .st { color: #1971c2; }
+  tr[data-status="todo"] .st { color: #7b8794; }
+  tr[data-status="error"] .st { color: #c92a2a; }
+  tr[data-status="error"] { background: #fff5f5; }
+  .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11px; background: #fff3bf; color: #8a6d00; margin-left: 4px; }
+  .who-user { color: #9c36b5; font-weight: 600; }
+  .legend { font-size: 12px; color: #52606d; margin-top: 12px; }
+</style>
+</head>
+<body>
+<h1>{{TITLE}}</h1>
+<div class="sub">{{PLAN_LINK}}Tạo ngày {{CREATED}}</div>
+
+<div class="summary">
+  <div class="stat" id="stat"></div>
+  <div class="bar"><div id="barfill" style="width:0%"></div></div>
+</div>
+
+<table>
+<thead>
+<tr><th>ID</th><th>Mô tả</th><th>Người thực hiện</th><th>Trạng thái</th><th>Cập nhật</th><th>Ghi chú</th></tr>
+</thead>
+<tbody>
+{{ROWS}}</tbody>
+</table>
+<div class="legend">Trạng thái: ☐ Chưa làm · ◐ Đang làm · ☑ Hoàn thành · ✖ Lỗi. Task <span class="tag">Phát sinh thêm</span> được thêm khi cần sửa lỗi hoặc có yêu cầu bổ sung, ghi rõ phát sinh từ đâu.</div>
+
+<script>
+  const rows = [...document.querySelectorAll('tbody tr')];
+  const done = rows.filter(r => r.dataset.status === 'done').length;
+  const pct = rows.length ? Math.round(done * 100 / rows.length) : 0;
+  document.getElementById('stat').textContent = `Hoàn thành ${done}/${rows.length} task (${pct}%)`;
+  document.getElementById('barfill').style.width = pct + '%';
+</script>
+</body>
+</html>
